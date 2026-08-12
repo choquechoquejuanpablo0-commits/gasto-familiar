@@ -73,7 +73,7 @@ gastos-familiares/
 2. Clic en **New bucket**.
 3. Nombre exacto: `fotos-familia`.
 4. Activa la opción **Public bucket**.
-5. Clic en **Create bucket**.
+5. Clic en **Create bucket**.6
 
 ### 4. Conectar tu proyecto con tus claves
 
