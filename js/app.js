@@ -104,14 +104,17 @@ const form = document.getElementById("formGasto");
 const btnCancelar = document.getElementById("btnCancelar");
 
 form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+  e.preventDefault(); 
 
-  const gasto = {
-    descripcion: document.getElementById("descripcion").value.trim(),
-    monto: parseFloat(document.getElementById("monto").value),
-    categoria: document.getElementById("categoria").value,
-    fecha: document.getElementById("fecha").value,
-  };
+  const { data: { user } } = await supabase.auth.getUser();
+
+   const gasto = {
+    descripcion: document.getElementById("descripcion").value.trim(),     
+    monto: parseFloat(document.getElementById("monto").value),     
+    categoria: document.getElementById("categoria").value,     
+    fecha: document.getElementById("fecha").value,     
+    usuario_id: user.id,
+    };
 
   if (editando) {
     const id = document.getElementById("gastoId").value;
