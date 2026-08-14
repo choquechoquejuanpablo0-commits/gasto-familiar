@@ -1,8 +1,0 @@
-create or replace function crear_perfil_automatico()
-returns trigger as $$
-begin
-  insert into public.perfiles (id, nombre, rol)
-  values (new.id, new.email, 'sin_asignar');
-  return new;
-end;
-$$ language plpgsql security definer;
